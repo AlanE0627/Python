@@ -2496,3 +2496,10 @@
 - 가독성 전체: 일반 글자 Pretendard Medium, 회색 글자색 진하게(Darkgrey 0.25→0.10, Emperor 0.34→0.18, Mine Shaft 0.20→0.08), 정렬 전수검사 0건 유지
 - 대화창 줄 간격 22.5→19(원작 18.5)
 - 남음: 대사 고유명사 KMS 이름 통일(별도 작업)
+
+## 2026-12-01 — 보스 추방(banish) 잔존 수정 (다음 빌드 0.9.4 예정)
+- 증상: 알카드노 연구소 자동경비시스템(7090000)이 플레이어를 같은 맵 입구로 이동시키고 영문 채팅 출력.
+- 원인: 0.9.3에서 몹 스킬(activity 84, prop 정수 나눗셈)을 고치면서 몹 스킬 BANISH(129)가 실제로 발동하기 시작함. 이전 수정은 접촉 추방(MobBanishPlayerHandler)만 막았음.
+- 추방 경로 3개(접촉, 이동 중 스킬 사용 MoveLifeHandler, 공격에 실린 스킬 TakeDamageHandler)가 모두 Character.changeMapBanish로 모이므로 그 입구에서 이벤트/파티퀘스트 밖이면 이동·메시지 없이 종료.
+- 같이 고침: changeMapBanish가 banMap 대신 현재 맵 id로 이동하던 버그 → banishInfo.map() 사용(파티퀘스트 안 추방용).
+- 검증: 261020401에서 7090000 3마리, 서버가 스킬 129 사용 지시 54회 → SET_FIELD 0회, 추방 채팅 0회.
