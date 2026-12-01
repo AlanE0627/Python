@@ -2468,3 +2468,12 @@
 - Quest log: tag, +/- button, icon and captions on one 15 px band per row. Worldmap list column = title column. Captions centred in status bar, cash shop, number chips, minimap WORLD button.
 - Result: 0 row/column/overlap findings over the tour. Not covered by the tour: login screens, NPC talk, shop, notices (notice windows did not open from the hook).
 - Manual rev 9: generic controller mapping table.
+
+## 2026-12-01 — NPC 대화창 원작 형식 (진행 중)
+- 확인: 우리 대화창은 본문 8줄 고정 높이(짧은 대사 아래 큰 빈칸), 248px 넘으면 스크롤, 어절 단위 줄바꿈 + 폭 320(오른쪽 여백), 퀘스트 목록 제목은 글자("[진행 가능한 퀘스트]"), 보상 표시 없음 — 퀘스트 대사 데이터에 보상 줄이 없음(KMS 클라이언트가 Act.img로 붙여 보여줌), UI_ko의 QuestIcon·UtilDlgEx 목록 제목 그림은 영어(REWARD!!, QUEST AVAILABLE)
+- [x] UI_ko에 KMS 1.2.95 UIWindow.img:QuestIcon(획득!!·경험치·메소·인기도…)·:UtilDlgEx(진행중인/수행 가능한/완료 가능한 퀘스트·기타 제목, 화살표) 추가 — build_ui_ko.sh에 고정
+- [x] 창 높이 = 본문 높이(NPC 그림 자리만 확보), 화면 넘을 때만 스크롤, 화면 밖으로 안 나감
+- [x] 한글 음절 단위 줄바꿈(원작처럼 줄 끝까지 채움), 본문 폭 332
+- [x] 퀘스트 목록: 그림 제목 + 보라색 항목(화살표), 첫 줄 빈칸 없음
+- [x] 완료 마지막 장에 보상 블록(획득!! + 아이템 아이콘·이름·개수, 메소, 인기도, 경험치) — 콩쥐 곡차 퀘스트로 확인
+- 남음: 목록 그림 제목 실제 화면 확인, 보상 위 빈 줄, 경험치 표시값(데이터 값 vs 배율 적용), 연속 퀘스트 자동 수락, 대화문 고유명사 KMS 이름 통일
