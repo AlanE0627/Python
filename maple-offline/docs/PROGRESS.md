@@ -2459,3 +2459,12 @@
 - [x] 묶음 제목: 게임의 작은 +/− 버튼(UI Basic.img BtMax/BtMin), 남색 굵은 이름, 오른쪽 끝 개수, 아래 얇은 구분선. 낮은 레벨 숨김은 옵션 창 자동 줍기와 같은 분홍 태그(숨김) / 회색(전체) + 설명
 - 기본 펼침: 주요 + 지금 있는 지역의 원작 분류(맵 번호 → 분류)
 - 확인(PC): 헤네시스에서 주요 2 · 빅토리아 아일랜드 5 펼침, 엘나스 산맥·아쿠아로드 3 / 루더스 호수 7 / 무릉도원·니할 사막 5 / 마스테리아 1 / 월드 투어 1 / 시그너스 기사단 1 / 칭호 (달리어) 9 접힘
+
+## 2026-12-01 — v0.9.1 (1285): UI alignment audit
+- Tools (private repo tools/uiaudit): MS_TEXTLOG text logger (frame, step, window, font, x, baseline, cap box), MS_NOTEXT art-only render, /tmp/uicmd tour hook; tour.sh opens 30 window states; analyze.py checks rows (1–4 px baseline split), columns (1–3 px left split) and overlaps on one settled frame per step, ignoring 1 px drop shadows.
+- Shared helpers: GraphicsGL::cap_span (cap-height span per font), OfflineSkin::cap_centered_y / on_baseline_y / draw_in_box; OfflineSkin::Label centres by cap height (all added buttons).
+- System option / game option windows: the art carries English captions; cells measured on UIWindow.img SysOpt (10 rows × 28 px, step 30) and GameOpt (12 rows × 16 px, step 18), each caption covered with its cell fill and replaced by Korean (화질, 배경음, 효과음, 스크린샷, 커서 속도, HP/MP 경고, 화면 진동, 자동 줍기, 화면 모드; 귓속말 … 가족 초대 / 허용). Volume slider now sits between 작게/크게, HP/MP rows show the current %, auto loot moved onto its own (MONSTER INFO) row (was 6 px off, over the shake row).
+- Game menu: 4th entry uses the Korean art button UIWindow.img/ShortCut/BtParty ("파티 & 친구") instead of a text overlay on the channel button.
+- Quest log: tag, +/- button, icon and captions on one 15 px band per row. Worldmap list column = title column. Captions centred in status bar, cash shop, number chips, minimap WORLD button.
+- Result: 0 row/column/overlap findings over the tour. Not covered by the tour: login screens, NPC talk, shop, notices (notice windows did not open from the hook).
+- Manual rev 9: generic controller mapping table.
