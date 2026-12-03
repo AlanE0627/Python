@@ -2599,3 +2599,21 @@
   - 사용자 확인 대기.
 - 포함: 고유명사 통일 1차.
 - 1.0.0 기준(미완): 데이터 팩·파일로 설치, 세이브 내보내기/가져오기, 서버 타임아웃·경고 화면 정리.
+
+## 2026-12-03 — v1.0.0 (1300)
+- 데이터 팩 분리 (APK 250MB → 90MB)
+  - 팩(maple-offline-data-v1.zip, 135MB): 서버 WZ XML + 한글 UI_ko/Effect_ko NX. String_ko/Quest_ko는 자주 고쳐서 APK에 남김.
+  - 정리: 서버가 읽지 않는 부분 제거(575MB → 275MB). Character.wz는 info만(ItemInformationProvider가 info만 읽음), Map.wz/Map은 타일·오브젝트 층 "0"~"7" 제거(MapFactory는 info/life/portal/foothold/back 등만 읽음). back과 Map.wz/Obj(시작 시 장애물 피해 검사)는 유지.
+  - 검증: 데스크톱 서버에서 Character 7207·Map 5609·Etc·UI·Reactor 파일 전부 파싱 성공, 장비 수치(1302000 공17·업그레이드7, 1040002 방어3) 원본과 같음, 사냥터 몬스터 생성 정상.
+  - 원본 전체는 로컬 백업(backup/wz_full_v096.tgz, 29MB). 팩 원본 폴더 datapack/는 git 제외. 도구: tools/datapack/strip_wz.py, build_pack.py.
+  - 서버 읽기(XMLWZFile): APK assets/wz 파일이 있으면 그것을 먼저(이후 데이터 수정은 팩 재배포 없이 APK로), 없으면 <외부 파일>/pack.
+  - "파일로 설치": 팩이 없거나 버전이 낮으면 시작 화면에서 zip 고르기 → 진행률 표시하며 풀기. 세이브 DB는 건드리지 않음.
+- 세이브 자동 백업 (GitHub AlanE0627/maple-save, 공개 저장소)
+  - 폰 DB가 원본, GitHub는 사본. 앱 시작·화면 벗어날 때·게임 종료·플레이 중 30분마다, 바뀐 경우만 올림(SQLite VACUUM INTO 스냅샷 → gzip → AES-GCM).
+  - 릴리스 "saves"의 첨부 파일로 올리고 최근 8개만 남김(git 기록에 쌓이지 않음). 이름 save-yyyyMMdd-HHmmss.bin, 설명 = 캐릭터 이름·레벨 · 기종 · 앱 버전.
+  - 내려받기는 폰에 세이브가 없을 때(재설치·폰 교체) 시작 화면에서 묻거나, 메뉴 "백업에서 불러오기"로만. 바꾸기 전 세이브는 cosmic.before-restore로 보관.
+  - 열쇠: fine-grained 토큰(maple-save만, Contents 읽기/쓰기, 만료 없음). 소스에는 암호화한 값만(비공개 저장소 SaveToken.java).
+  - 이 작업 환경의 GitHub 연결은 릴리스 생성을 막아 업로드 전 과정은 폰에서 처음 확인됨. 데스크톱 확인: 암호화 왕복, 목록 조회.
+  - 메뉴 아래 "마지막 백업 / 백업 실패" 한 줄 표시.
+- 서버 접속 시간초과: 1254에서 이미 해결(같은 폰은 끊지 않음). 경고 화면은 버그 추적용으로 유지.
+- 패드 기본 배치(플레임위자드): RT 파이어 필라 → 플레임 기어, R3 메테오. 이프리트는 소환기라 짧은 버프 묶음에 자동 포함.
