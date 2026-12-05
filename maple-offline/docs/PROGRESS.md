@@ -2752,3 +2752,11 @@
   - 데스크톱 확인: 서버 공격력 77 → 107, 마력 604 → 634(여제 0 → 30), 클라이언트 공격력 97 → 127, 스킬북 기본 탭 '여제의 축복 30'·툴팁 정상.
 - 주문서 성공 판정 2회 → 3회(사용자 결정): 서버 판정 10만 회 — 10% → 26.9%, 60% → 93.6%.
 - (같은 1.0.9, 사용자 요청) 시그너스 최대 레벨 120 → 200(getMaxClassLevel). 알랑이 일회성: 접속 시 서버 levelUp을 80회 그대로 실행(HP/MP 증가·AP·SP 원래 계산), AP 전부 INT, 노블레스 SP 스킬 3종 + 블레이즈위자드 1~3차 스킬 전부 최대 레벨, 사용한 만큼 SP 차감 후 즉시 저장(offline_patches: alangi_lv200_2026_12_05). 같은 상태의 개발 캐릭터로 확인: Lv200, INT +400, HP +960, MP +3,611, 스킬 전부 최대.
+
+## 2026-12-05 낮 — v1.0.10 (10010): 지난 실행 서버 경고 검토
+- STUCK GeneralChatHandler 10초(잡템 정리 목록): isPickupRestricted → getItemData가 장비 조회마다 Character.wz 파일 전체를 돌며 파일마다 문자열을 새로 만들었음 → 파일명→폴더 색인을 한 번만 만들어 조회. 장비 24종 새로 넣고 목록 확인: 1.8초(첫 로딩 포함).
+- auto loot failed (ConcurrentModificationException, 스택 없음): 드롭마다 걸린 자동 줍기 타이머가 여러 타이머 스레드에서 동시에 줍기 → 캐릭터별 잠금으로 한 번에 하나씩. 실패 시 위쪽 스택 8줄을 메시지에 넣음(폰 경고 화면은 "at" 줄을 버렸음). 3번 재시도가 있어 아이템이 사라지진 않았음.
+- EventInstanceManager line 147 IndexOutOfBounds: BalrogBattle.js releaseLeftClaw → MapleMap.killMonster(int)가 맵에 플레이어가 없을 때 getPlayers().get(0) → 플레이어 없으면 처치자 없이 제거.
+- PlayerNPC select error ×3: 120 달성 때 자동 생성된 알랑이 명예의 전당 NPC를 읽을 때 skin(INTEGER)을 getBlob으로 읽어 실패 + 장비 목록을 바깥 커서로 읽던 버그 → getInt, 안쪽 커서. 사용자 저장본의 NPC 행을 개발 DB에 넣고 에레브 기사의 전당 입장: 오류 없음.
+- Disconnect null / TimeoutTask: 로그인 전 연결 끊김과 앱이 백그라운드에서 응답 없을 때의 타임아웃 — 정상 동작.
+- 폰 경고 화면: 예외 줄 아래 "at" 두 줄까지 같이 표시.
